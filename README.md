@@ -49,9 +49,3 @@ Persistência de dados em SQL.
 Suporte a chaves de serviço de nuvem para IA.
 
 Projeto em desenvolvimento por Davi Santana.
-
-
-### Por que adicionei essas seções?
-1. **Ambiente Virtual:** Projetos Python com `requirements.txt` sempre pedem um `venv` para não bagunçar o PC.
-2. **Arquivos JSON:** Como vi um arquivo `.json` com nome de serviço do Google (massive-seer...), isso indica que você está usando alguma API avançada, o que valoriza muito o seu portfólio.
-3. **SQL:** Como você está estudando banco de dados, destacar o arquivo `.sql` no README mostra que você domina a modelagem de dados do sistema.
