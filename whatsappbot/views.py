@@ -24,7 +24,7 @@ if credentials.expired and credentials.refresh_token:
     credentials.refresh(Request())
 
 # Configuração da API Key do Google Gemini
-GOOGLE_GEMINI_API_KEY = "AIzaSyANA2crWJuZUbfufZ5NlxTELYdDTpTOVgs"  # Recomenda-se usar variáveis de ambiente para maior segurança
+GOOGLE_GEMINI_API_KEY = "colo sua chave aqui"  # Recomenda-se usar variáveis de ambiente para maior segurança
 if not GOOGLE_GEMINI_API_KEY:
     raise ValueError("A chave da API do Google Gemini não foi configurada.")
 genai.configure(api_key=GOOGLE_GEMINI_API_KEY)
