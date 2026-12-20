@@ -1,51 +1,67 @@
-# Quantum Journey - Chatbot & Automation 🤖🚀
+# Quantum Journey – Chatbot de WhatsApp
 
-O **Quantum Journey** é um projeto desenvolvido em Python focado na criação e gerenciamento de chatbots inteligentes, com integração específica para o **WhatsApp**. O sistema utiliza uma estrutura modular para separar a lógica do chatbot e a integração com APIs de mensagens.
+Backend de um chatbot de WhatsApp desenvolvido para a Quantum Journey na Residência em Software (Porto Digital + UNIT + Quantum Journey).
 
-## 🛠️ Tecnologias Utilizadas
+O bot conversa com o aluno pelo WhatsApp, faz o cadastro (nome, CPF e e-mail), aplica um questionário de anamnese sobre o aprendizado de inglês e, com base nas respostas, gera um plano de estudo personalizado usando o Google Gemini. Os dados do usuário e as respostas ficam salvos em MySQL.
 
-* **Python 3.x**: Linguagem base do projeto.
-* **Django (ou Flask)**: Estrutura de backend (indicada pelo arquivo `manage.py`).
-* **SQL**: Banco de dados para armazenamento de logs, usuários e fluxos de conversa (conforme `estrutura_chatbotdb.sql`).
-* **Google Cloud/Dialogflow (provável)**: O arquivo `.json` sugere integração com serviços de IA ou nuvem do Google.
+## Tecnologias
 
-## 📂 Estrutura do Projeto
+- Python 3.11
+- Django 5.1
+- MySQL (via `mysqlclient`)
+- Twilio (API de WhatsApp e respostas em TwiML)
+- Google Gemini (`gemini-1.5-flash`, via `google-generativeai`)
 
-* `chatbot/`: Núcleo da lógica de processamento de mensagens e inteligência do bot.
-* `whatsappbot/`: Módulo responsável pela integração específica com a API do WhatsApp.
-* `manage.py`: Script de gerenciamento do projeto (execução do servidor, migrações, etc).
-* `requirements.txt`: Lista de todas as dependências Python necessárias.
-* `estrutura_chatbotdb.sql`: Script de criação das tabelas do banco de dados.
+## Como funciona
 
-## 🚀 Como Configurar e Rodar
+1. A Twilio recebe a mensagem do usuário no WhatsApp e envia para o webhook `POST /whatsappbot/receive_message/`.
+2. Se o número ainda não está cadastrado, o bot pede nome, CPF e e-mail.
+3. Em seguida, o bot faz as 6 perguntas do questionário (nível de inglês, experiência, objetivo, tempo disponível, métodos já usados e dificuldades) e valida cada resposta.
+4. Ao final, as respostas são enviadas ao Gemini, que devolve um plano de estudo curto e personalizado.
+5. O cadastro e as respostas ficam salvos na tabela `whatsappbot_userresponse`.
 
-### 1. Clonar o Repositório
+## Estrutura
+
+```
+chatbot/                 # projeto Django (settings, urls, wsgi/asgi)
+whatsappbot/             # app do bot
+  models.py              # modelo Userresponse (telefone, nome, CPF, e-mail, respostas)
+  views.py               # webhook, fluxo de cadastro, questionário e chamada ao Gemini
+  urls.py                # rota do webhook
+  migrations/
+estrutura_chatbotdb.sql  # script de criação do banco
+manage.py
+requirements.txt
+```
+
+## Como rodar
+
+1. Clone o repositório e crie um ambiente virtual:
+
 ```bash
-git clone [https://github.com/davisantbjj/Projeto-quantum-journey.git](https://github.com/davisantbjj/Projeto-quantum-journey.git)
+git clone https://github.com/davisantbjj/Projeto-quantum-journey.git
 cd Projeto-quantum-journey
-2. Instalar Dependências
-Recomenda-se o uso de um ambiente virtual:
-
-Bash
 python -m venv venv
-source venv/bin/activate  # Linux/Mac
-# ou
-venv\Scripts\activate     # Windows
-
+source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-3. Configurar o Banco de Dados
-Importe o arquivo estrutura_chatbotdb.sql para o seu gerenciador de banco de dados (MySQL/PostgreSQL) para criar a estrutura necessária.
+```
 
-4. Executar a Aplicação
-Bash
+2. Crie o banco `chatbotdb` no MySQL (o script `estrutura_chatbotdb.sql` tem a estrutura) e rode as migrações:
+
+```bash
+python manage.py migrate
+```
+
+3. Configure as credenciais localmente: chave da API do Gemini, conta de serviço do Google e usuário/senha do banco. Esses dados não devem ser enviados para o repositório.
+
+4. Suba o servidor:
+
+```bash
 python manage.py runserver
-⚙️ Funcionalidades
-Processamento automático de mensagens.
+```
 
-Integração com WhatsApp.
+5. Exponha a porta local (por exemplo com ngrok) e cadastre a URL `https://SEU-ENDERECO/whatsappbot/receive_message/` como webhook de mensagens no sandbox de WhatsApp da Twilio.
 
-Persistência de dados em SQL.
+## Autor
 
-Suporte a chaves de serviço de nuvem para IA.
-
-Projeto em desenvolvimento por Davi Santana.
+Davi Santana Loz – [LinkedIn](https://www.linkedin.com/in/davi-santana-loz-b33819206/) · [GitHub](https://github.com/davisantbjj)
