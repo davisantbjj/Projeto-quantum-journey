@@ -46,13 +46,13 @@ source venv/bin/activate   # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-2. Crie o banco `chatbotdb` no MySQL (o script `estrutura_chatbotdb.sql` tem a estrutura) e rode as migrações:
+2. Copie o arquivo `.env.example` para `.env` e preencha a chave do Gemini, a `SECRET_KEY` do Django e os dados do banco. O `.env` fica fora do repositório (está no `.gitignore`).
+
+3. Crie o banco `chatbotdb` no MySQL (o script `estrutura_chatbotdb.sql` tem a estrutura) e rode as migrações:
 
 ```bash
 python manage.py migrate
 ```
-
-3. Configure as credenciais localmente: chave da API do Gemini, conta de serviço do Google e usuário/senha do banco. Esses dados não devem ser enviados para o repositório.
 
 4. Suba o servidor:
 
