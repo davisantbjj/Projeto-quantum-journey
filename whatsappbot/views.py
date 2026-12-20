@@ -2,8 +2,6 @@ from django.http import JsonResponse, HttpResponse
 from django.views.decorators.csrf import csrf_exempt
 from twilio.twiml.messaging_response import MessagingResponse
 from .models import Userresponse
-from google.oauth2.service_account import Credentials
-from google.auth.transport.requests import Request
 import google.generativeai as genai
 import os
 import time
@@ -13,18 +11,9 @@ import logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# Carregando credenciais do Google
-credentials = Credentials.from_service_account_file(
-    "massive-seer-441900-k2-fa8a5fbbe892.json",
-    scopes=["https://www.googleapis.com/auth/cloud-vertexai.models.use"],
-)
-
-# Verifica se as credenciais estão expiradas e, se necessário, atualiza-as
-if credentials.expired and credentials.refresh_token:
-    credentials.refresh(Request())
 
 # Configuração da API Key do Google Gemini
-GOOGLE_GEMINI_API_KEY = "colo sua chave aqui"  # Recomenda-se usar variáveis de ambiente para maior segurança
+GOOGLE_GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
 if not GOOGLE_GEMINI_API_KEY:
     raise ValueError("A chave da API do Google Gemini não foi configurada.")
 genai.configure(api_key=GOOGLE_GEMINI_API_KEY)
